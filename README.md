@@ -1,20 +1,26 @@
-This is a Kotlin Multiplatform project targeting Web, built with the [Kotlin Toolchain](https://kotlin-toolchain.org/dev/).
+# MSCW HUD
 
-- [/shared](./shared) holds the code shared across your applications — Compose UI, business logic, and platform-specific implementations. [src](./shared/src) is for common code; the sibling `src@<platform>` folders (for example `src@android`) hold code compiled only for the platform named in the folder.
-- [/webApp](./webApp) contains the web application, compiled to WebAssembly with Kotlin/Wasm.
+从浏览器共享 MapleStory Classic World 的游戏窗口，通过 OCR 读取角色、地图、HP、MP 和 EXP。
 
-The `kotlin` (macOS/Linux) and `kotlin.bat` (Windows) scripts in the project root are self-bootstrapping wrappers for the Kotlin Toolchain: they download the pinned toolchain version on first use, so no separate installation is required. Build the whole project with `./kotlin build`.
+## 运行 Web 应用
 
-### Running
+```sh
+./kotlin run -m webApp
+```
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also run each module from the command line:
+打开命令输出的本地地址，点 HUD 上的播放按钮并选择游戏窗口。屏幕共享需要支持该功能的浏览器，并在 localhost 或 HTTPS 上运行。首次识别会联网加载 OCR 模型。
 
-- Web app: `./kotlin run -m webApp`
+## Compose Preview
 
-### Testing
+用安装了 Kotlin Toolchain 和 Android 插件的 IntelliJ IDEA 导入项目，打开 `shared/src/ui/HudPreviews.kt` 的 Preview 面板。里面有窄屏待机和宽屏识别中两种示例。预览使用固定的 UI 状态，可以直接显示 HUD 卡片。
 
-Run the project's tests with `./kotlin test`, or `./kotlin test -m <module>` for a single module.
+`shared` 声明了 `android` target 来提供 Preview 所需的 Android 渲染环境。实际的屏幕共享与 OCR 运行在 Web/Wasm 上。
 
----
+## 代码结构
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html), [Kotlin Toolchain](https://kotlin-toolchain.org/dev/), [Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/), [Kotlin/Wasm](https://kotl.in/wasm/).
+- `shared/src/ui` 包含 Compose 界面、主题和 `HudViewModel`。界面按生命周期收集 `StateFlow<HudUiState>`，并将用户操作回传给 ViewModel。
+- `shared/src/data` 定义采集仓库接口、采集事件和读数模型。
+- `shared/src@wasmJs` 将浏览器采集仓库接入 ViewModel，管理窗口共享并接收 OCR 结果。
+- `webApp` 提供浏览器入口、页面样式和 Web OCR 脚本。
+
+运行 `./kotlin build` 编译项目。

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">游戏状态栏</string>
+    <string name="app_language_tag">zh-Hans</string>
+    <string name="reading_unavailable">—</string>
+    <string name="capture_select_window">选择游戏窗口</string>
+    <string name="capture_choosing">正在选择窗口…</string>
+    <string name="capture_stop_sharing">停止共享</string>
+    <string name="capture_ended">窗口共享已结束。</string>
+    <string name="capture_no_readings">暂未识别到数值，请确认游戏底部状态栏可见。</string>
+    <string name="capture_cancelled">窗口共享已取消或未获允许。</string>
+    <string name="capture_share_failed">无法打开窗口共享，请使用支持屏幕共享的浏览器。</string>
+    <string name="capture_recognition_interrupted">识别中断，请重新选择游戏窗口。</string>
+    <string name="capture_ocr_failed">无法读取画面或加载 OCR，请检查网络后重试。</string>
+</resources>

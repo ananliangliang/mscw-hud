@@ -5,3 +5,21 @@ html, body {
     padding: 0;
     overflow: hidden;
 }
+
+/* Match HudTheme while Compose loads. */
+body {
+    background: #f4f6fa;
+    color: #4a5568;
+}
+
+.loading-track {
+    stroke: currentColor;
+    opacity: 0.25;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #141519;
+        color: #c9c5d0;
+    }
+}

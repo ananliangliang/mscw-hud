@@ -1,6 +1,8 @@
 product:
   type: kmp/lib
-  platforms: [ wasmJs ]
+  platforms: [ android, wasmJs ]
+#  platforms: 
+#    - wasmJs
 
 dependencies:
   - $compose.runtime
@@ -9,14 +11,19 @@ dependencies:
   - $compose.ui
   - $compose.components.resources
   - $compose.preview
-  - $compose.hotReload.runtimeApi
   - $libs.androidx.lifecycle.viewmodel.compose
   - $libs.androidx.lifecycle.runtime.compose
+
+  - org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0
+
+dependencies@android:
+  - $compose.uiTooling: runtime-only
+
+dependencies@wasmJs:
+  - org.jetbrains.kotlinx:kotlinx-browser:0.6.1
 
 settings:
   compose:
     enabled: true
     resources:
       packageName: io.github.ananliangliang.mscwhud.resources
-      # Generate public accessors so other modules (and previews) can use Res.*
-      exposedAccessors: true

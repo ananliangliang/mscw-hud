@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Game HUD</string>
+    <string name="app_language_tag">en</string>
+    <string name="reading_unavailable">—</string>
+    <string name="character_level">Lv. %1$s</string>
+    <string name="capture_select_window">Select game window</string>
+    <string name="capture_choosing">Selecting window…</string>
+    <string name="capture_stop_sharing">Stop sharing</string>
+    <string name="capture_live">LIVE</string>
+    <string name="capture_ended">Window sharing has ended.</string>
+    <string name="capture_no_readings">No readings yet. Make sure the HUD at the bottom of the game window is visible.</string>
+    <string name="capture_cancelled">Window sharing was canceled or denied.</string>
+    <string name="capture_share_failed">Could not start window sharing. Use a browser that supports screen sharing.</string>
+    <string name="capture_recognition_interrupted">Recognition was interrupted. Select the game window again.</string>
+    <string name="capture_ocr_failed">Could not read the shared window or load the OCR model. Check your connection and try again.</string>
+</resources>
