@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Game HUD</string>
+    <string name="app_name">MSCW HUD</string>
     <string name="app_language_tag">en</string>
     <string name="reading_unavailable">—</string>
     <string name="character_level">Lv. %1$s</string>
